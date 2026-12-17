@@ -12,7 +12,7 @@ nv-vk-common is the code that two Vulkan layers for Linux have in common:
 nothing in it to install. To use either layer, get it from its own repository:
 
 <p align="center">
-  <a href="https://github.com/adds39939/nv-hdr-vk"><img src="assets/check-out-nv-hdr-vk.svg" alt="Check out nv-hdr-vk: RTX HDR for Linux" width="311" height="104"></a>
+  <a href="https://github.com/adds39939/nv-hdr-vk"><img src="assets/check-out-nv-hdr-vk.svg" alt="Check out nv-hdr-vk: RTX HDR for Linux" width="347" height="104"></a>
   <a href="https://github.com/adds39939/nv-vfg-vk"><img src="assets/check-out-nv-vfg-vk.svg" alt="Check out nv-vfg-vk: Frame generation for Linux" width="347" height="104"></a>
 </p>
 
