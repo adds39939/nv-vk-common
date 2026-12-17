@@ -1,0 +1,20 @@
+# Build output
+artifacts/
+[Bb]in/
+[Oo]bj/
+
+# Test results and coverage
+TestResults/
+*.trx
+coverage*.xml
+*.coverage
+
+# IDE and editor state
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.swp
+*~
+.DS_Store

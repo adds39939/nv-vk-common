@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+
+jobs:
+  build-test:
+    name: Build and test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    # A clean run takes a few minutes; a hung test must not hold a runner for the 6-hour default.
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+
+      - name: Build
+        run: dotnet build NvVkCommon.slnx -c Release
+
+      - name: Test
+        run: dotnet test NvVkCommon.slnx -c Release --no-build
+
+  listeners:
+    name: The keyboard listeners on real connections (linux-x64)
+    runs-on: ubuntu-latest
+    needs: build-test
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+
+      # libwayland's server library, headers and scanner for the stand-in compositor, and an X server to throw away
+      # with the library that presses keys on it.
+      - name: Install prerequisites
+        run: >
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends
+          pkg-config libwayland-dev libwayland-bin libwayland-client0 xvfb libxcb1 libxcb-xtest0
+
+      - name: Build the stand-in compositor
+        run: tools/wayland-keys/build.sh
+
+      # libwayland against the stand-in compositor, libxcb against an Xvfb the tests start. Here both must be there:
+      # nothing is skipped for want of them.
+      - name: Test the keyboard listeners
+        env:
+          NV_VK_COMMON_TEST_REQUIRE_ARTIFACTS: 1
+        run: dotnet test tests/NvVkCommon.Input.Tests -c Release --logger "console;verbosity=normal"

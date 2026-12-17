@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>NvVkCommon.Core</RootNamespace>
+    <AssemblyName>NvVkCommon.Core</AssemblyName>
+  </PropertyGroup>
+
+</Project>

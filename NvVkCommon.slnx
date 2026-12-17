@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path="nuget.config" />
+    <File Path="README.md" />
+    <File Path=".github/workflows/ci.yml" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/NvVkCommon.Core/NvVkCommon.Core.csproj" />
+    <Project Path="src/NvVkCommon.Input/NvVkCommon.Input.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NvVkCommon.Core.Tests/NvVkCommon.Core.Tests.csproj" />
+    <Project Path="tests/NvVkCommon.Input.Tests/NvVkCommon.Input.Tests.csproj" />
+  </Folder>
+</Solution>

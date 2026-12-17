@@ -1,0 +1,13 @@
+* text=auto eol=lf
+
+*.cs      text diff=csharp
+*.csproj  text
+*.slnx    text
+*.props   text
+*.json    text
+*.md      text diff=markdown
+*.yml     text
+*.sh      text eol=lf
+*.c       text
+*.xml     text
+*.svg     text
