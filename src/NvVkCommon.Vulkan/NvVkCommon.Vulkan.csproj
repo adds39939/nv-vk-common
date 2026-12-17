@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>NvVkCommon.Vulkan</RootNamespace>
+    <AssemblyName>NvVkCommon.Vulkan</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- A project that references this one has the package too: a layer names it nowhere. -->
+    <PackageReference Include="Vortice.Vulkan" />
+  </ItemGroup>
+
+</Project>

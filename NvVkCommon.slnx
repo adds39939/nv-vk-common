@@ -11,9 +11,12 @@
   <Folder Name="/src/">
     <Project Path="src/NvVkCommon.Core/NvVkCommon.Core.csproj" />
     <Project Path="src/NvVkCommon.Input/NvVkCommon.Input.csproj" />
+    <Project Path="src/NvVkCommon.Vulkan/NvVkCommon.Vulkan.csproj" />
+    <Project Path="src/NvVkCommon.Overlay/NvVkCommon.Overlay.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/NvVkCommon.Core.Tests/NvVkCommon.Core.Tests.csproj" />
     <Project Path="tests/NvVkCommon.Input.Tests/NvVkCommon.Input.Tests.csproj" />
+    <Project Path="tests/NvVkCommon.Overlay.Tests/NvVkCommon.Overlay.Tests.csproj" />
   </Folder>
 </Solution>

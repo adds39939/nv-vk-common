@@ -1,10 +1,20 @@
 # Third-party notices
 
-nv-vk-common is GPL-3.0-or-later with an additional permission (`LICENSE`, `LICENSE-EXCEPTION`).
+nv-vk-common is GPL-3.0-or-later with an additional permission (`LICENSE`, `LICENSE-EXCEPTION`). It has
+nothing in it to install. A program built with it contains or is distributed with the following works of
+others, under their own licences, and has to say so itself.
 
-The libraries hold no code of others and reference no packages. These files in the source tree are other
-projects', under their own licences. They describe Wayland protocols, and the tests' stand-in compositor is
-built from them: they are in neither library. Each file has its copyright holders and licence at its head.
+| Work | Where it is | Copyright | Licence |
+| --- | --- | --- | --- |
+| Vortice.Vulkan 3.3.0 | a package `NvVkCommon.Vulkan` references | © Amer Koleci and Contributors | MIT |
+| Hexa.NET.ImGui 2.2.9 | a package `NvVkCommon.Overlay` references; its native library is `cimgui.so` | © 2023 Juna Meinhold | MIT |
+| Dear ImGui | in `cimgui.so` | © 2014-2025 Omar Cornut | MIT |
+| cimgui | in `cimgui.so` | © 2015 Stephan Dilly | MIT |
+| DejaVu Sans (a subset, the menu's font) | `src/NvVkCommon.Overlay/Fonts`, compiled into `NvVkCommon.Overlay` | © 2003 Bitstream, Inc.; DejaVu changes are in the public domain | Bitstream Vera Fonts licence, `DejaVu-LICENSE.txt` beside it |
+
+These files in the source tree are other projects' too. They describe Wayland protocols, and the tests'
+stand-in compositor is built from them: they are in none of the libraries. Each file has its copyright holders
+and licence at its head.
 
 | File in `tools/wayland-keys/protocol` | From | Licence |
 | --- | --- | --- |
